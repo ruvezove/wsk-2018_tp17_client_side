@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра Sky Angel</title>
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <span id="background"></span>
+
+    <div class="flex main">
+        <div class="vflex">
+            <img src="/assets/logo.png" class="logo">
+
+            <div class="pbox" id="timer">
+                <img src="./assets/icons/timer.svg">
+                <p class="text">00:00</p>
+            </div>
+            
+            <div class="pbox" id="oil">
+                <img src="./assets/icons/barrel.svg">
+                <p class="text">0</p>
+            </div>
+            
+            <div class="pbox" id="stars">
+                <img src="./assets/icons/star.svg">
+                <p class="text">0</p>
+            </div>
+            
+            <div class="pbox button" id="btnstart">
+                <img src="./assets/icons/play.svg">
+                <p class="text">Играть</p>
+            </div>
+
+            <div class="flex mboxf">
+                <div class="mbox" id="headphone">
+                    <img src="/icons/headphone.svg">
+                </div>
+
+                <div class="mbox" id="decimals">
+                    <img src="/icons/decimals.svg">
+                </div>
+            </div>
+        </div>
+
+        <div class="canvas">
+            <canvas></canvas>
+        </div>
+    </div>
+
+    <!-- тут игра а не пустышка -->
+
+    <input type="checkbox" class="dummy" id="start">
+    <input type="checkbox" class="dummy" id="music">
+    <a href="/board" target="_blank" class="dummy" id="redirect"></a>
+
+    <script src="/pages/game.js"></script>
+</body>
+</html>

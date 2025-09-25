@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейтинг</title>
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <span id="background"></span>
+    
+    <div class="vflex rating">
+        <div class="rate">
+            <p>Нийнейм</p>
+            <p>Звёзды</p>
+            <p>Время</p>
+        </div>
+    </div>
+
+    <script>
+        let div = `
+            <div class="flex">
+                <p>Нийнейм</p>
+                <p>Звёзды</p>
+                <p>Время</p>
+            </div>`;
+
+        const rate = document.querySelector('.rating');
+
+        (async () => {
+            fetch('/rate', {
+                method: "POST"
+            }).then(r => r.json()).then(data => {
+                data.sorted.forEach(user => {
+                    rate.innerHTML = rate.innerHTML + `<div class="rate">
+            <p>${user.username}</p>
+            <p>${user.rating.stars}</p>
+            <p>${user.rating.time}</p>
+        </div>`;
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

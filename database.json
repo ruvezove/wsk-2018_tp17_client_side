@@ -1,0 +1,18 @@
+{
+    "users": [
+        {
+            "username": "ddd",
+            "rating": {
+                "stars": 10,
+                "time": 17
+            }
+        },
+        {
+            "username": "babaega",
+            "rating": {
+                "stars": 5,
+                "time": 15
+            }
+        }
+    ]
+}

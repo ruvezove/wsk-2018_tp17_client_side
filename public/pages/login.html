@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="center">
+        <form>
+            <h1>Авторизация</h1>
+            <input type="text" name="username" placeholder="Введите никнейм (от 4 сим.)" minlength="4" maxlength="12" required>
+            <button type="submit">Продолжить</button>
+        </form>
+    </div>
+
+    <script>
+        //пока не введён никнейм, кнопка не пашет
+        const text = document.querySelector('input');
+        const btn = document.querySelector('button');
+
+        const keyupHandler = () => {
+            if (text.value.length > 3) {
+                if (btn.hasAttribute('disabled')) btn.removeAttribute('disabled');
+            } else {
+                if (!btn.hasAttribute('disabled')) btn.setAttribute('disabled', '')
+            };
+        };
+        
+        text.addEventListener('keyup', keyupHandler);
+        keyupHandler();
+
+        //работа формы
+        document.querySelector('form').addEventListener('submit', async ev => {
+            ev.preventDefault();
+
+            const username = ev.target.username.value;
+
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username })
+            });
+
+            if (res.ok) (
+                window.alert('ОК! Вы вошли в игру.'),
+                window.location.pathname = '/game'
+            );
+        });
+    </script>
+</body>
+</html>
